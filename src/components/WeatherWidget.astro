@@ -1,0 +1,298 @@
+---
+---
+<section id="clima" class="section">
+  <div class="container">
+    <span class="section-label">Antes de salir de casa</span>
+    <h2 class="section-title">El Clima de <span>Hoy</span></h2>
+    <p class="section-sub">¿Entrenás adentro o al aire libre? Mirá el pronóstico en tiempo real.</p>
+
+    <div class="weather-wrapper">
+      <div class="weather-card" id="weatherCard">
+        <div class="weather-loading" id="weatherLoading">
+          <div class="spinner"></div>
+          <p>Cargando clima...</p>
+        </div>
+        <div class="weather-content hidden" id="weatherContent">
+          <div class="weather-top">
+            <div>
+              <p class="weather-city" id="weatherCity">Buenos Aires</p>
+              <p class="weather-desc" id="weatherDesc">—</p>
+            </div>
+            <div class="weather-icon" id="weatherIcon">🌡️</div>
+          </div>
+          <div class="weather-temp" id="weatherTemp">—</div>
+          <div class="weather-details">
+            <div class="detail-item">
+              <span class="detail-icon">💧</span>
+              <div>
+                <span class="detail-label">Humedad</span>
+                <span class="detail-val" id="weatherHumidity">—</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🌬️</span>
+              <div>
+                <span class="detail-label">Viento</span>
+                <span class="detail-val" id="weatherWind">—</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">👁️</span>
+              <div>
+                <span class="detail-label">Visibilidad</span>
+                <span class="detail-val" id="weatherVis">—</span>
+              </div>
+            </div>
+          </div>
+          <p class="weather-recommendation" id="weatherRec"></p>
+        </div>
+        <div class="weather-error hidden" id="weatherError">
+          <p>😔 No se pudo cargar el clima.<br/><small>Verificá tu conexión e intentá de nuevo.</small></p>
+          <button id="retryBtn" class="btn btn-outline" style="margin-top:1rem;font-size:0.85rem;padding:0.5rem 1.25rem;">Reintentar</button>
+        </div>
+      </div>
+
+      <div class="gym-tip">
+        <h3>💡 Consejo del día</h3>
+        <p id="gymTip">Hidratate bien antes, durante y después del entrenamiento. Al menos 500ml de agua antes de empezar.</p>
+        <button id="newTipBtn" class="btn btn-outline" style="margin-top:1.5rem;font-size:0.85rem;">Otro consejo →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .weather-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 780px;
+  }
+
+  .weather-card {
+    background: var(--dark2);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(230, 57, 70, 0.2);
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .weather-loading {
+    text-align: center;
+    color: var(--gray-light);
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .weather-content {
+    width: 100%;
+  }
+
+  .weather-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+  }
+
+  .weather-city {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--light);
+  }
+
+  .weather-desc {
+    color: var(--gray-light);
+    font-size: 0.9rem;
+    text-transform: capitalize;
+    margin-top: 0.2rem;
+  }
+
+  .weather-icon { font-size: 2.5rem; }
+
+  .weather-temp {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--primary);
+    line-height: 1;
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .weather-temp::after { content: '°C'; font-size: 2.5rem; }
+
+  .weather-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .detail-icon { font-size: 1rem; }
+
+  .detail-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    font-weight: 700;
+  }
+
+  .detail-val {
+    font-size: 0.9rem;
+    color: var(--light);
+    font-weight: 600;
+  }
+
+  .weather-recommendation {
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    background: rgba(230, 57, 70, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary);
+  }
+
+  .weather-error {
+    text-align: center;
+    color: var(--gray-light);
+    line-height: 1.6;
+  }
+
+  .gym-tip {
+    background: var(--dark2);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gym-tip h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--light);
+  }
+
+  .gym-tip p {
+    color: var(--gray-light);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    flex: 1;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 640px) {
+    .weather-wrapper { grid-template-columns: 1fr; max-width: 100%; }
+  }
+</style>
+
+<script>
+  const tips = [
+    "Hidratate bien antes, durante y después del entrenamiento. Al menos 500ml de agua antes de empezar.",
+    "Hacé siempre una entrada en calor de 5-10 minutos antes de entrenar para evitar lesiones.",
+    "Dormí al menos 7-8 horas. El músculo crece mientras descansás, no mientras entrenás.",
+    "La nutrición es el 70% del resultado. Sin una buena dieta, el entrenamiento pierde efectividad.",
+    "La constancia supera a la intensidad. Ir 3 veces por semana durante un año vale más que ir todos los días un mes.",
+    "No te saltes el día de piernas. Los ejercicios de piernas activan más hormonas de crecimiento que cualquier otro.",
+    "Si algo duele (no el ardor muscular, sino dolor real), pará inmediatamente y consultá.",
+    "Variá los ejercicios cada 4-6 semanas para evitar que el cuerpo se adapte y estanque.",
+  ];
+
+  let tipIndex = 0;
+  const gymTipEl = document.getElementById('gymTip')!;
+  document.getElementById('newTipBtn')?.addEventListener('click', () => {
+    tipIndex = (tipIndex + 1) % tips.length;
+    gymTipEl.style.opacity = '0';
+    setTimeout(() => {
+      gymTipEl.textContent = tips[tipIndex];
+      gymTipEl.style.opacity = '1';
+    }, 200);
+  });
+  gymTipEl.style.transition = 'opacity 0.2s';
+
+  // Íconos de clima según descripción
+  function getWeatherIcon(desc: string): string {
+    desc = desc.toLowerCase();
+    if (desc.includes('sunny') || desc.includes('clear')) return '☀️';
+    if (desc.includes('cloud')) return '☁️';
+    if (desc.includes('rain') || desc.includes('drizzle')) return '🌧️';
+    if (desc.includes('storm') || desc.includes('thunder')) return '⛈️';
+    if (desc.includes('snow')) return '❄️';
+    if (desc.includes('fog') || desc.includes('mist')) return '🌫️';
+    if (desc.includes('wind')) return '💨';
+    return '🌡️';
+  }
+
+  function getRecommendation(tempC: number, desc: string): string {
+    desc = desc.toLowerCase();
+    if (desc.includes('rain') || desc.includes('storm')) return '🏠 Perfecto día para el gym. Nada de excusas con la lluvia!';
+    if (tempC > 30) return '🥵 Mucho calor afuera. Entrená adentro y tomá extra agua.';
+    if (tempC < 5) return '🥶 Frío extremo. El gym te espera con la temperatura ideal.';
+    return '✅ Buen clima para entrenar, adentro o afuera. A moverse!';
+  }
+
+  async function fetchWeather() {
+    const loading = document.getElementById('weatherLoading')!;
+    const content = document.getElementById('weatherContent')!;
+    const error = document.getElementById('weatherError')!;
+
+    try {
+      const res = await fetch('https://wttr.in/Buenos+Aires?format=j1');
+      if (!res.ok) throw new Error('Error de red');
+      const data = await res.json();
+      const cur = data.current_condition[0];
+
+      const tempC = parseInt(cur.temp_C);
+      const desc = cur.weatherDesc[0].value;
+      const humidity = cur.humidity;
+      const windKmph = cur.windspeedKmph;
+      const visKm = cur.visibility;
+
+      document.getElementById('weatherTemp')!.textContent = tempC.toString();
+      document.getElementById('weatherDesc')!.textContent = desc;
+      document.getElementById('weatherHumidity')!.textContent = `${humidity}%`;
+      document.getElementById('weatherWind')!.textContent = `${windKmph} km/h`;
+      document.getElementById('weatherVis')!.textContent = `${visKm} km`;
+      document.getElementById('weatherIcon')!.textContent = getWeatherIcon(desc);
+      document.getElementById('weatherRec')!.textContent = getRecommendation(tempC, desc);
+
+      loading.classList.add('hidden');
+      content.classList.remove('hidden');
+    } catch {
+      loading.classList.add('hidden');
+      error.classList.remove('hidden');
+    }
+  }
+
+  fetchWeather();
+
+  document.getElementById('retryBtn')?.addEventListener('click', () => {
+    const loading = document.getElementById('weatherLoading')!;
+    const error = document.getElementById('weatherError')!;
+    error.classList.add('hidden');
+    loading.classList.remove('hidden');
+    fetchWeather();
+  });
+</script>

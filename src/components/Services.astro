@@ -1,0 +1,151 @@
+---
+const services = [
+  {
+    icon: "🏋️",
+    title: "Musculación",
+    desc: "Más de 200 máquinas y pesos libres para trabajar cada grupo muscular con precisión.",
+    color: "#e63946"
+  },
+  {
+    icon: "🧘",
+    title: "Yoga & Pilates",
+    desc: "Clases grupales de relajación, flexibilidad y equilibrio mental con instructoras certificadas.",
+    color: "#9d4edd"
+  },
+  {
+    icon: "🥊",
+    title: "Boxeo",
+    desc: "Técnica y potencia con entrenadores ex-competidores. Clases para todos los niveles.",
+    color: "#f77f00"
+  },
+  {
+    icon: "🚴",
+    title: "Cycling",
+    desc: "Clases de bicicleta indoor con luces, música y ambiente que te hace olvidar que estás en el gym.",
+    color: "#06d6a0"
+  },
+  {
+    icon: "🏊",
+    title: "Natación",
+    desc: "Pileta olímpica semiolímpica, temperatura controlada, instructores para adultos y niños.",
+    color: "#118ab2"
+  },
+  {
+    icon: "🔥",
+    title: "CrossFit",
+    desc: "Entrenamiento funcional de alta intensidad en comunidad. El más difícil, el más gratificante.",
+    color: "#e63946"
+  },
+];
+---
+<section id="servicios" class="section">
+  <div class="container">
+    <span class="section-label">Lo que ofrecemos</span>
+    <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+    <p class="section-sub">Todo lo que necesitás para alcanzar tu mejor versión, bajo un mismo techo.</p>
+
+    <div class="services-grid">
+      {services.map((s, i) => (
+        <div class="service-card" style={`--accent: ${s.color}; animation-delay: ${i * 0.08}s`}>
+          <div class="card-icon">{s.icon}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+          <div class="card-line"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(var(--accent), 0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2.75rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--light);
+  }
+
+  .service-card p {
+    color: var(--gray-light);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .card-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover .card-line { width: 100%; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Solo animar cuando sea visible
+  const cards = document.querySelectorAll<HTMLElement>('.service-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        (entry.target as HTMLElement).style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => {
+    card.style.animationPlayState = 'paused';
+    observer.observe(card);
+  });
+</script>

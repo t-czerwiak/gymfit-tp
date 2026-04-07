@@ -1,0 +1,196 @@
+---
+---
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo">GYM<span>FIT</span></a>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="#horarios" class="nav-link">Horarios</a></li>
+      <li><a href="#clima" class="nav-link">Clima</a></li>
+      <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li>
+        <button id="darkToggle" class="dark-btn" aria-label="Cambiar tema">🌙</button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.25rem 0;
+    transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
+  }
+
+  .navbar.scrolled {
+    background: rgba(15, 15, 19, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 0.85rem 0;
+    box-shadow: 0 2px 0 var(--primary);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--light);
+    text-decoration: none;
+    letter-spacing: 3px;
+  }
+
+  .logo span { color: var(--primary); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    list-style: none;
+  }
+
+  .nav-link {
+    color: var(--gray-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+  }
+
+  .nav-link:hover { color: var(--light); }
+  .nav-link:hover::after { width: 100%; }
+
+  .dark-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .dark-btn:hover {
+    border-color: var(--primary);
+    background: rgba(230, 57, 70, 0.1);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--light);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+
+    .nav-links {
+      position: absolute;
+      top: 65px;
+      left: 0;
+      right: 0;
+      background: rgba(15, 15, 19, 0.98);
+      backdrop-filter: blur(12px);
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .nav-links.open {
+      max-height: 400px;
+      padding: 1rem 0;
+    }
+
+    .nav-links li {
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-link::after { display: none; }
+  }
+</style>
+
+<script>
+  // Scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger?.addEventListener('click', () => {
+    navLinks?.classList.toggle('open');
+  });
+
+  // Cerrar menú al hacer click en un link
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => navLinks?.classList.remove('open'));
+  });
+
+  // Dark mode toggle
+  const darkToggle = document.getElementById('darkToggle');
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.body.classList.add('light-mode');
+    if (darkToggle) darkToggle.textContent = '☀️';
+  }
+
+  darkToggle?.addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-mode');
+    darkToggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+</script>

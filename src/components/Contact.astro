@@ -1,0 +1,297 @@
+---
+---
+<section id="contacto" class="section">
+  <div class="container contact-wrapper">
+    <div class="contact-info">
+      <span class="section-label">Hablemos</span>
+      <h2 class="section-title">¿Listo para<br /><span>empezar?</span></h2>
+      <p class="contact-text">
+        Pasá por el gym, escribinos o dejanos tus datos y un instructor te va a contactar para armar tu plan.
+      </p>
+
+      <div class="info-items">
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <p class="info-label">Dirección</p>
+            <p class="info-val">Av. Corrientes 1234, CABA</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🕐</span>
+          <div>
+            <p class="info-label">Horarios</p>
+            <p class="info-val">Lun–Vie 06:00–23:00</p>
+            <p class="info-val">Sáb–Dom 07:00–20:00</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <p class="info-label">Teléfono</p>
+            <p class="info-val">+54 11 4444-5555</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">✉️</span>
+          <div>
+            <p class="info-label">Email</p>
+            <p class="info-val">info@gymfit.com.ar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper">
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="nameInput">Nombre completo</label>
+          <input type="text" id="nameInput" placeholder="Ej: Juan García" autocomplete="name" />
+          <span class="field-error" id="nameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="emailInput">Email</label>
+          <input type="email" id="emailInput" placeholder="tu@email.com" autocomplete="email" />
+          <span class="field-error" id="emailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="serviceSelect">Servicio de interés</label>
+          <select id="serviceSelect">
+            <option value="">Seleccioná un servicio...</option>
+            <option>Musculación</option>
+            <option>Yoga & Pilates</option>
+            <option>Boxeo</option>
+            <option>Cycling</option>
+            <option>Natación</option>
+            <option>CrossFit</option>
+            <option>Plan completo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msgInput">Mensaje</label>
+          <textarea id="msgInput" placeholder="Contanos tu objetivo o hacenos una consulta..." rows="4"></textarea>
+          <span class="field-error" id="msgError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+          Enviar consulta
+        </button>
+        <p class="form-success hidden" id="formSuccess">
+          ✅ ¡Consulta enviada! Te contactamos en menos de 24hs.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-text {
+    color: var(--gray-light);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.25rem;
+    width: 44px;
+    height: 44px;
+    background: rgba(230, 57, 70, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .info-val {
+    color: var(--light);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  /* Formulario */
+  .contact-form-wrapper {
+    background: var(--dark2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-light);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: var(--light);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: auto;
+  }
+
+  .form-group select option {
+    background: var(--dark2);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+  }
+
+  .form-group input.invalid,
+  .form-group textarea.invalid {
+    border-color: #ff6b6b;
+  }
+
+  .field-error {
+    font-size: 0.78rem;
+    color: #ff6b6b;
+    min-height: 1rem;
+    font-weight: 600;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .form-success {
+    text-align: center;
+    color: #2dc653;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: rgba(45, 198, 83, 0.1);
+    border-radius: 8px;
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 768px) {
+    .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const nameInput = document.getElementById('nameInput') as HTMLInputElement;
+  const emailInput = document.getElementById('emailInput') as HTMLInputElement;
+  const msgInput = document.getElementById('msgInput') as HTMLTextAreaElement;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
+  const formSuccess = document.getElementById('formSuccess')!;
+
+  function showError(inputEl: HTMLElement, errorId: string, message: string) {
+    inputEl.classList.add('invalid');
+    document.getElementById(errorId)!.textContent = message;
+  }
+
+  function clearError(inputEl: HTMLElement, errorId: string) {
+    inputEl.classList.remove('invalid');
+    document.getElementById(errorId)!.textContent = '';
+  }
+
+  // Validación en tiempo real
+  nameInput.addEventListener('input', () => {
+    if (nameInput.value.trim().length >= 2) clearError(nameInput, 'nameError');
+  });
+
+  emailInput.addEventListener('input', () => {
+    if (/\S+@\S+\.\S+/.test(emailInput.value)) clearError(emailInput, 'emailError');
+  });
+
+  msgInput.addEventListener('input', () => {
+    if (msgInput.value.trim().length >= 10) clearError(msgInput, 'msgError');
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    if (nameInput.value.trim().length < 2) {
+      showError(nameInput, 'nameError', 'Ingresá tu nombre completo.');
+      valid = false;
+    }
+
+    if (!/\S+@\S+\.\S+/.test(emailInput.value)) {
+      showError(emailInput, 'emailError', 'Ingresá un email válido.');
+      valid = false;
+    }
+
+    if (msgInput.value.trim().length < 10) {
+      showError(msgInput, 'msgError', 'El mensaje debe tener al menos 10 caracteres.');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Simular envío
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    setTimeout(() => {
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar consulta';
+      formSuccess.classList.remove('hidden');
+      setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+    }, 1200);
+  });
+</script>

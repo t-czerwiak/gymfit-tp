@@ -1,0 +1,246 @@
+---
+---
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="hero-eyebrow">💪 Buenos Aires · Est. 2016</span>
+      <h1 class="hero-title">
+        ENTRENÁS.<br />
+        <span class="outline-text">SUFRÍS.</span><br />
+        GANÁS.
+      </h1>
+      <p class="hero-desc">
+        GymFit es el gimnasio de alta performance que te empuja más allá de tus límites.
+        Instructores élite, equipamiento de última generación, comunidad sin igual.
+      </p>
+      <div class="hero-btns">
+        <a href="#servicios" class="btn btn-primary">Ver servicios</a>
+        <a href="#contacto" class="btn btn-outline">Empezá hoy</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="1200">0</span>
+        <span class="stat-label">Miembros activos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="18">0</span>
+        <span class="stat-label">Instructores certificados</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="8">0</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#servicios" class="scroll-down" aria-label="Ir a servicios">
+    <div class="scroll-arrow"></div>
+  </a>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 90px;
+  }
+
+  /* Fondo decorativo */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+
+  .glow-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--primary);
+    top: -200px;
+    right: -150px;
+  }
+
+  .glow-2 {
+    width: 400px;
+    height: 400px;
+    background: #7b2d8b;
+    bottom: -100px;
+    left: -100px;
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: rgba(230, 57, 70, 0.1);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+  }
+
+  .outline-text {
+    -webkit-text-stroke: 2px var(--primary);
+    color: transparent;
+  }
+
+  .hero-desc {
+    color: var(--gray-light);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Stats */
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stat-num::after {
+    content: '+';
+    font-size: 2rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Scroll arrow */
+  .scroll-down {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: clamp(3rem, 15vw, 5rem); }
+    .stat-divider { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+
+<script>
+  // Contador animado con IntersectionObserver
+  const nums = document.querySelectorAll<HTMLElement>('.stat-num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target as HTMLElement;
+      const target = parseInt(el.dataset.target || '0');
+      let current = 0;
+      const duration = 1500;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target.toString();
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current).toString();
+        }
+      }, 16);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  nums.forEach(n => observer.observe(n));
+</script>

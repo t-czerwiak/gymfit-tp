@@ -1,0 +1,201 @@
+---
+const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+const classes = [
+  { name: "Musculación", time: "06:00", day: "Lunes", instructor: "Rodrigo V.", spots: 20 },
+  { name: "Yoga", time: "09:00", day: "Lunes", instructor: "Camila T.", spots: 15 },
+  { name: "CrossFit", time: "18:00", day: "Lunes", instructor: "Esteban M.", spots: 12 },
+  { name: "Cycling", time: "07:00", day: "Martes", instructor: "Laura G.", spots: 18 },
+  { name: "Boxeo", time: "19:00", day: "Martes", instructor: "Marcos F.", spots: 10 },
+  { name: "Pilates", time: "10:00", day: "Martes", instructor: "Sofía R.", spots: 14 },
+  { name: "Musculación", time: "06:00", day: "Miércoles", instructor: "Rodrigo V.", spots: 20 },
+  { name: "CrossFit", time: "07:30", day: "Miércoles", instructor: "Esteban M.", spots: 12 },
+  { name: "Yoga", time: "20:00", day: "Miércoles", instructor: "Camila T.", spots: 15 },
+  { name: "Natación", time: "08:00", day: "Jueves", instructor: "Paula N.", spots: 16 },
+  { name: "Boxeo", time: "18:00", day: "Jueves", instructor: "Marcos F.", spots: 10 },
+  { name: "Cycling", time: "07:00", day: "Viernes", instructor: "Laura G.", spots: 18 },
+  { name: "Musculación", time: "09:00", day: "Viernes", instructor: "Rodrigo V.", spots: 20 },
+  { name: "CrossFit", time: "19:00", day: "Viernes", instructor: "Esteban M.", spots: 12 },
+  { name: "Natación", time: "09:00", day: "Sábado", instructor: "Paula N.", spots: 16 },
+  { name: "Cycling", time: "10:00", day: "Sábado", instructor: "Laura G.", spots: 18 },
+  { name: "Boxeo", time: "11:30", day: "Sábado", instructor: "Marcos F.", spots: 10 },
+];
+---
+<section id="horarios" class="section alt-bg">
+  <div class="container">
+    <span class="section-label">Organizá tu semana</span>
+    <h2 class="section-title">Horarios de <span>Clases</span></h2>
+    <p class="section-sub">Filtrá por día y encontrá la clase que encaja con tu rutina.</p>
+
+    <div class="filter-bar" id="filterBtns" role="group" aria-label="Filtrar por día">
+      <button class="filter-btn active" data-day="Todos">Todos</button>
+      {days.map(d => (
+        <button class="filter-btn" data-day={d}>{d}</button>
+      ))}
+    </div>
+
+    <p class="result-count" id="resultCount">{classes.length} clases disponibles</p>
+
+    <div class="schedule-grid" id="scheduleGrid">
+      {classes.map(c => (
+        <article class="class-card" data-day={c.day}>
+          <div class="class-header">
+            <span class="class-time">{c.time}</span>
+            <span class="class-day-badge">{c.day}</span>
+          </div>
+          <h3 class="class-name">{c.name}</h3>
+          <div class="class-meta">
+            <span>👤 {c.instructor}</span>
+            <span>🪑 {c.spots} lugares</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="no-results hidden" id="noResults">No hay clases para este día.</p>
+  </div>
+</section>
+
+<style>
+  .alt-bg { background: var(--dark2); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: none;
+    color: var(--gray-light);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--light);
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  .result-count {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .class-card {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-left: 3px solid var(--primary);
+    transition: all 0.25s ease;
+  }
+
+  .class-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .class-card.hidden { display: none; }
+
+  .class-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .class-time {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .class-day-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: rgba(255,255,255,0.04);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  .class-name {
+    font-size: 1.4rem;
+    color: var(--light);
+    margin-bottom: 0.75rem;
+  }
+
+  .class-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--gray-light);
+  }
+
+  .no-results {
+    text-align: center;
+    color: var(--gray);
+    font-size: 1.1rem;
+    padding: 3rem 0;
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 480px) {
+    .schedule-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.class-card');
+  const resultCount = document.getElementById('resultCount')!;
+  const noResults = document.getElementById('noResults')!;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Actualizar botón activo
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const day = btn.dataset.day!;
+      let visible = 0;
+
+      cards.forEach(card => {
+        const show = day === 'Todos' || card.dataset.day === day;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      resultCount.textContent = `${visible} clase${visible !== 1 ? 's' : ''} disponible${visible !== 1 ? 's' : ''}`;
+      noResults.classList.toggle('hidden', visible > 0);
+    });
+  });
+</script>

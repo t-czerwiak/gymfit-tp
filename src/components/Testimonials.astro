@@ -1,0 +1,156 @@
+---
+const testimonials = [
+  {
+    name: "Lucas M.",
+    role: "Musculación · 2 años",
+    text: "Desde que empecé en GymFit bajé 14kg y gané músculo de verdad. Los instructores te hacen seguimiento constantemente. Nunca me sentí solo en el proceso.",
+    initial: "L"
+  },
+  {
+    name: "Valentina R.",
+    role: "Yoga & Cycling · 1 año",
+    text: "Las clases de yoga con Camila son una experiencia única. Llego estresada del trabajo y salgo renovada. El ambiente del gym es súper cálido y sin ego.",
+    initial: "V"
+  },
+  {
+    name: "Martín G.",
+    role: "CrossFit · 3 años",
+    text: "Vine de otro gym y la diferencia es abismal. El equipo de CrossFit te exige pero también te cuida. Ya fui a 3 competencias y cada vez mejoro más.",
+    initial: "M"
+  },
+  {
+    name: "Florencia P.",
+    role: "Natación · 6 meses",
+    text: "Nunca supe nadar bien y a los 34 años decidí aprenderlo acá. Paula es una crack, tiene una paciencia infinita. Ahora nado 40 largos sin parar.",
+    initial: "F"
+  },
+  {
+    name: "Ignacio B.",
+    role: "Boxeo · 1.5 años",
+    text: "Empecé a boxear para bajar el estrés y terminé enamorado del deporte. Marcos es el mejor entrenador que tuve en mi vida. Totalmente recomendado.",
+    initial: "I"
+  },
+  {
+    name: "Agustina L.",
+    role: "Pilates · 8 meses",
+    text: "Tenía una hernia y el médico me recomendó Pilates. Sofía adaptó cada ejercicio para mí. En 8 meses el dolor desapareció casi por completo. Increíble.",
+    initial: "A"
+  },
+];
+---
+<section id="testimonios" class="section alt-bg">
+  <div class="container">
+    <span class="section-label">Lo que dicen</span>
+    <h2 class="section-title">Historias <span>Reales</span></h2>
+    <p class="section-sub">No te lo decimos nosotros, lo dice nuestra comunidad.</p>
+
+    <div class="testi-grid">
+      {testimonials.map((t, i) => (
+        <article class="testi-card" style={`animation-delay: ${i * 0.1}s`}>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="quote">"{t.text}"</p>
+          <div class="author">
+            <div class="avatar">{t.initial}</div>
+            <div>
+              <p class="author-name">{t.name}</p>
+              <p class="author-role">{t.role}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .alt-bg { background: var(--dark2); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .testi-card {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-top: 2px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+    animation-play-state: paused;
+  }
+
+  .testi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stars { font-size: 0.9rem; }
+
+  .quote {
+    color: var(--gray-light);
+    line-height: 1.75;
+    font-size: 0.95rem;
+    font-style: italic;
+    flex: 1;
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    color: var(--light);
+    font-size: 0.95rem;
+  }
+
+  .author-role {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 0.1rem;
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('.testi-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        (entry.target as HTMLElement).style.animationPlayState = 'running';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => observer.observe(c));
+</script>
