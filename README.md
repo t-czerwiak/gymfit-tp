@@ -109,6 +109,6 @@ gymfit-tp/
 
 ## 🌐 Deploy
 
-Sitio en producción: **[URL del deploy acá]**
+Sitio en producción: https://gymfit-tp.vercel.app/
 
-Deployado en Vercel / Netlify conectando el repositorio de GitHub.
+Deployado en Vercel conectando el repositorio de GitHub.
